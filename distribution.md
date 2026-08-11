@@ -20,11 +20,7 @@ Repository README link suffix:
 utm_content=repository_readme
 ```
 
-Issue comment link suffix:
-
-```text
-utm_content=issue_comment
-```
+The upstream Issue comment intentionally links only to the public reproduction repository. It does not carry an XBSTACK UTM URL, so no `utm_content=issue_comment` placement is recorded.
 
 ## Publication order
 
