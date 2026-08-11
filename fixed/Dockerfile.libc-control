@@ -1,0 +1,6 @@
+# Diagnostic control only: replace the Debian 12 libc copied into the broken
+# n8n 2.33.7 distroless image with Debian 13's libc from the same distroless
+# runtime family. This is not proposed as the upstream production patch.
+FROM gcr.io/distroless/cc-debian13:latest AS debian13-runtime
+FROM n8nio/runners:2.33.7-distroless
+COPY --from=debian13-runtime /lib/aarch64-linux-gnu/libc.so.6 /usr/lib/aarch64-linux-gnu/libc.so.6

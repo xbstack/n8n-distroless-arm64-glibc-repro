@@ -1,0 +1,18 @@
+XBSTACK n8n runners ARM64 distroless reproduction
+Date: 2026-08-11
+Host architecture: arm64
+Docker server architecture: arm64
+
+2.26.9-distroless
+exit: 0
+output: Python 3.13.14
+
+2.33.7-distroless
+exit: 127
+error: /opt/runners/task-runner-python/.venv/bin/python: symbol lookup error: /lib/aarch64-linux-gnu/libc.so.6: undefined symbol: __tunable_is_initialized, version GLIBC_PRIVATE
+
+2.33.7 libc-only diagnostic control
+exit: 127
+error: same __tunable_is_initialized GLIBC_PRIVATE symbol lookup failure
+
+Conclusion: the 2.33.7 regression was reproduced; 2.26.9 works on the same host; replacing only libc.so.6 is insufficient.

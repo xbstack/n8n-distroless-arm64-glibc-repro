@@ -1,0 +1,27 @@
+{
+  "date": "2026-08-11",
+  "host_arch": "arm64",
+  "docker_arch": "arm64",
+  "cases": [
+    {
+      "image": "n8nio/runners:2.26.9-distroless",
+      "exit_code": 0,
+      "result": "Python 3.13.14",
+      "classification": "working_control"
+    },
+    {
+      "image": "n8nio/runners:2.33.7-distroless",
+      "exit_code": 127,
+      "result": "undefined symbol: __tunable_is_initialized, version GLIBC_PRIVATE",
+      "classification": "regression_reproduced"
+    },
+    {
+      "image": "xbstack/n8n-runners-2.33.7-libc-control:arm64",
+      "exit_code": 127,
+      "result": "undefined symbol: __tunable_is_initialized, version GLIBC_PRIVATE",
+      "classification": "single_libc_replacement_insufficient"
+    }
+  ],
+  "verified_workaround": "pin n8nio/runners:2.26.9-distroless on this ARM64 environment",
+  "upstream_fix_direction_verified": false
+}
