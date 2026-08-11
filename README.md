@@ -95,6 +95,6 @@ For this ARM64 reproduction, pinning the task-runner sidecar to `n8nio/runners:2
 
 The evidence can be used in the upstream issue because the regression and the working control were both reproduced locally. The comment must lead with environment and measured output. Do not present the upstream suggested Dockerfile direction as locally verified until a full rebuilt n8n runner image passes the same test.
 
-## More XBSTACK engineering notes
+## XBSTACK deep-dive article
 
-For related AI engineering reproductions and debugging notes, see [XBSTACK AI](https://www.xbstack.com/en/ai/?utm_source=github&utm_medium=referral&utm_campaign=n8n_distroless_arm64_glibc&utm_content=repository_readme).
+For the full troubleshooting write-up, affected-version boundary, failed libc-only diagnostic, rollback caveats, and permanent-fix verification checklist, see [n8n 2.33.7 Distroless ARM64 GLIBC_PRIVATE Error: Reproduction and Workaround](https://www.xbstack.com/en/ai/n8n-distroless-arm64-glibc-error/?utm_source=github&utm_medium=referral&utm_campaign=n8n_distroless_arm64_glibc&utm_content=repository_readme).
